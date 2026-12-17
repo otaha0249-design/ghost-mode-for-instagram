@@ -1,10 +1,15 @@
 {
   "manifest_version": 3,
   "name": "Ghost Mode for Instagram",
-  "version": "1.0.0",
-  "description": "Watch stories and read DMs without sending 'Seen', play music on photo posts, keyboard controls and a dark manga glass theme. Not affiliated with Instagram or Meta.",
-  "permissions": ["storage", "declarativeNetRequest"],
-  "host_permissions": ["*://*.instagram.com/*"],
+  "version": "1.0.1",
+  "description": "Hide story views and DM Seen, hear music on photo posts, keyboard controls and a dark manga glass theme for Instagram on the web.",
+  "permissions": [
+    "storage",
+    "declarativeNetRequest"
+  ],
+  "host_permissions": [
+    "*://*.instagram.com/*"
+  ],
   "icons": {
     "16": "icons/icon16.png",
     "32": "icons/icon32.png",
@@ -22,27 +27,57 @@
   },
   "declarative_net_request": {
     "rule_resources": [
-      { "id": "stories", "enabled": true, "path": "rules_stories.json" },
-      { "id": "dms", "enabled": true, "path": "rules_dms.json" }
+      {
+        "id": "stories",
+        "enabled": true,
+        "path": "rules_stories.json"
+      },
+      {
+        "id": "dms",
+        "enabled": true,
+        "path": "rules_dms.json"
+      }
     ]
   },
   "content_scripts": [
     {
-      "matches": ["*://*.instagram.com/*"],
-      "js": ["bridge.js", "keys.js", "layout.js", "theme.js"],
-      "css": ["theme.css"],
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "bridge.js",
+        "keys.js",
+        "layout.js",
+        "theme.js"
+      ],
+      "css": [
+        "theme.css"
+      ],
       "run_at": "document_start",
       "all_frames": true
     },
     {
-      "matches": ["*://*.instagram.com/*"],
-      "js": ["inject.js", "music.js"],
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "inject.js",
+        "music.js"
+      ],
       "run_at": "document_start",
       "world": "MAIN",
       "all_frames": true
     }
   ],
   "web_accessible_resources": [
-    { "resources": ["wallpapers/*", "theme.css"], "matches": ["*://*.instagram.com/*"] }
+    {
+      "resources": [
+        "wallpapers/*",
+        "theme.css"
+      ],
+      "matches": [
+        "*://*.instagram.com/*"
+      ]
+    }
   ]
 }
