@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #0e0e12;
+    --card: #17171d;
+    --card-hover: #1c1c24;
+    --line: #26262f;
+    --text: #f2f2f5;
+    --muted: #8b8b98;
+    --grad: linear-gradient(135deg, #f4f4f7 0%, #b9b9c3 40%, #6e6e7a 75%, #3a3a44 100%);
+    --pink: #c9c9d2;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; width: 300px; background: var(--bg); color: var(--text);
+    font: 13px/1.35 "Segoe UI", system-ui, sans-serif; user-select: none;
+  }
+
+  /* Header */
+  header {
+    position: relative; padding: 12px 14px 11px; overflow: hidden;
+    border-bottom: 1px solid var(--line);
+  }
+  header::before {
+    content: ""; position: absolute; inset: -60px -40px auto auto; width: 180px; height: 180px;
+    background: var(--grad); filter: blur(60px); opacity: .35; border-radius: 50%;
+  }
+  .brand { position: relative; display: flex; align-items: center; gap: 10px; }
+  .logo {
+    width: 36px; height: 36px; border-radius: 11px; background: var(--grad);
+    display: grid; place-items: center; font-size: 20px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255,255,255,.6);
+  }
+  .brand h1 { margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .2px; }
+  .status { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; box-shadow: 0 0 8px #3ddc84; }
+  .dot.off { background: #f5a623; box-shadow: 0 0 8px #f5a623; }
+
+  /* Sections */
+  main { padding: 4px 12px 0; }
+  .section-title {
+    font-size: 10.5px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    color: var(--muted); margin: 9px 4px 5px;
+  }
+  .group { background: var(--card); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .row {
+    display: flex; align-items: center; gap: 10px; padding: 7px 12px; cursor: pointer;
+    transition: background .15s;
+  }
+  .row + .row { border-top: 1px solid var(--line); }
+  .row:hover { background: var(--card-hover); }
+  .ico {
+    width: 28px; height: 28px; border-radius: 8px; background: #22222b;
+    display: grid; place-items: center; font-size: 14px; flex: none;
+  }
+  .txt { flex: 1; min-width: 0; }
+  .txt b { display: block; font-weight: 600; font-size: 13px; }
+  .txt span { display: block; color: var(--muted); font-size: 11px; margin-top: 1px; }
+
+  /* Switch */
+  .switch { position: relative; width: 36px; height: 20px; flex: none; }
+  .switch input { position: absolute; opacity: 0; width: 0; height: 0; }
+  .track {
+    position: absolute; inset: 0; border-radius: 20px; background: #33333d; transition: background .2s;
+  }
+  .track::after {
+    content: ""; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px; border-radius: 50%;
+    background: #fff; transition: transform .2s cubic-bezier(.3, 1.4, .6, 1); box-shadow: 0 1px 3px rgba(0,0,0,.4);
+  }
+  .switch input:checked + .track { background: var(--grad); }
+  .switch input:checked + .track::after { transform: translateX(16px); }
+  .switch input:focus-visible + .track { outline: 2px solid var(--pink); outline-offset: 2px; }
+
+  /* Keys cheat sheet */
+  .keys { display: grid; grid-template-columns: auto 1fr; gap: 6px 10px; padding: 10px 12px; align-items: center; }
+  .kbd-wrap { display: flex; gap: 4px; }
+  kbd {
+    min-width: 22px; height: 22px; padding: 0 6px; border-radius: 6px; display: inline-grid; place-items: center;
+    background: #24242d; border: 1px solid #34343f; border-bottom-width: 2px;
+    font: 600 11px "Segoe UI", system-ui, sans-serif; color: var(--text);
+  }
+  kbd.wide { min-width: 52px; }
+  .keys span { color: var(--muted); font-size: 12px; }
+
+  /* Footer */
+  footer { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  #reload {
+    width: 100%; border: 0; border-radius: 10px; padding: 9px; cursor: pointer;
+    background: var(--grad); color: #111; font: 600 13px "Segoe UI", system-ui, sans-serif;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, .45), inset 0 1px 0 rgba(255,255,255,.7); transition: transform .1s, filter .15s;
+  }
+  #reload:hover { filter: brightness(1.1); }
+  #reload:active { transform: scale(.98); }
+  #reload:disabled { filter: grayscale(.6) brightness(.7); cursor: default; }
+  .hint { text-align: center; color: var(--muted); font-size: 11px; min-height: 14px; transition: color .2s; }
+  .hint.changed { color: #e8e8ee; }
+
+  /* compact shortcut line */
+  .keyline { display: flex !important; align-items: center; gap: 3px; flex-wrap: wrap; }
+  .keyline kbd { min-width: 16px; height: 16px; padding: 0 4px; border-radius: 4px; font-size: 9.5px; border-bottom-width: 1px; }
+  .keyline kbd + kbd { margin-left: -1px; }
+
+  /* wallpaper row */
+  .wall-row { cursor: default; }
+  .wall-thumb {
+    width: 28px; height: 28px; border-radius: 8px; flex: none; background: #22222b center / cover no-repeat;
+    filter: grayscale(1); box-shadow: inset 0 0 0 1px rgba(255,255,255,.12);
+  }
+  .wall-btns { display: flex; gap: 4px; flex: none; }
+  .mini {
+    border: 0; border-radius: 7px; padding: 5px 8px; cursor: pointer; color: #fff;
+    font: 600 11px "Segoe UI", system-ui, sans-serif; background: rgba(255,255,255,.1);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,.18), inset 0 0 0 1px rgba(255,255,255,.08);
+    transition: background .15s;
+  }
+  .mini:hover { background: rgba(255,255,255,.18); }
+  .mini.ghost { background: transparent; color: var(--muted); box-shadow: none; }
+  .mini.ghost:hover { color: var(--text); }
+</style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">👻</div>
+      <div>
+        <h1>Ghost Mode</h1>
+        <div class="status"><i class="dot" id="dot"></i><span id="statusText">Ghost mode on</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="section-title">Privacy</div>
+    <div class="group">
+      <label class="row">
+        <div class="ico">👁️</div>
+        <div class="txt"><b>Hide story views</b><span>Watch stories without showing up</span></div>
+        <div class="switch"><input type="checkbox" id="stories"><i class="track"></i></div>
+      </label>
+      <label class="row">
+        <div class="ico">💬</div>
+        <div class="txt"><b>Hide DM "Seen"</b><span>Read messages without "Seen"</span></div>
+        <div class="switch"><input type="checkbox" id="dms"><i class="track"></i></div>
+      </label>
+    </div>
+
+    <div class="section-title">Look</div>
+    <div class="group">
+      <label class="row">
+        <div class="ico">🗡️</div>
+        <div class="txt"><b>Manga glass theme</b><span>Manga wallpaper + glass icons</span></div>
+        <div class="switch"><input type="checkbox" id="theme"><i class="track"></i></div>
+      </label>
+      <div class="row wall-row">
+        <div class="wall-thumb" id="wallThumb"></div>
+        <div class="txt"><b>Wallpaper</b><span id="wallName">Ink wash (built-in)</span></div>
+        <div class="wall-btns">
+          <button class="mini" id="wallPick" title="Choose your own image">Change</button>
+          <button class="mini ghost" id="wallReset" title="Back to the built-in wallpaper">Reset</button>
+        </div>
+        <input type="file" id="wallFile" accept="image/*" hidden>
+      </div>
+    </div>
+
+    <div class="section-title">Extras</div>
+    <div class="group">
+      <label class="row">
+        <div class="ico">🎵</div>
+        <div class="txt"><b>Music on photo posts</b><span>Play the song attached to a post</span></div>
+        <div class="switch"><input type="checkbox" id="music"><i class="track"></i></div>
+      </label>
+      <label class="row">
+        <div class="ico">⌨️</div>
+        <div class="txt"><b>Keyboard controls</b>
+          <span class="keyline" title="W/S: previous/next post or reel - A/D: previous/next picture - Space: pause/play - Space twice: like/unlike"><kbd>W</kbd><kbd>S</kbd> post <kbd>A</kbd><kbd>D</kbd> pic <kbd>Space</kbd> ×2 like</span>
+        </div>
+        <div class="switch"><input type="checkbox" id="keys"><i class="track"></i></div>
+      </label>
+      <label class="row">
+        <div class="ico">↔️</div>
+        <div class="txt"><b>Move reel away from chat</b><span>Keeps reel buttons visible</span></div>
+        <div class="switch"><input type="checkbox" id="fixChat"><i class="track"></i></div>
+      </label>
+    </div>
+  </main>
+
+  <footer>
+    <button id="reload">↻ Reload Instagram</button>
+    <div class="hint" id="hint">Changes apply after reloading Instagram</div>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>

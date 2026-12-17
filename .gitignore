@@ -1,0 +1,12 @@
+# Browser-generated files when the extension is loaded unpacked
+extension/_metadata/
+
+# Packaged builds (attach them to a GitHub Release instead)
+*.zip
+*.crx
+*.pem
+
+# OS clutter
+Thumbs.db
+Desktop.ini
+.DS_Store

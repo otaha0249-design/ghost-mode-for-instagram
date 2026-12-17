@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "/api/v1/stories/reel/seen",
+      "requestDomains": ["instagram.com"],
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  },
+  {
+    "id": 2,
+    "priority": 1,
+    "action": { "type": "block" },
+    "condition": {
+      "urlFilter": "/api/v2/media/seen",
+      "requestDomains": ["instagram.com"],
+      "resourceTypes": ["xmlhttprequest", "other"]
+    }
+  }
+]
