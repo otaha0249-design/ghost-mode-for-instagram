@@ -25,6 +25,11 @@ Instagram's website plays no sound on photo posts that have a song attached. Gho
 (the same part the poster picked, on loop) — on the post page, in post pop-ups and in your home feed.
 A small glass speaker button on the photo turns it on/off, and it stops when you scroll to another post.
 
+### 🕒 Note times
+Open someone's note in your DMs and a small line under their name shows when they posted it and how long ago
+(*Posted today at 22:14 · 1 h 5 min ago*). It reads the time from what Instagram has already loaded — nothing is
+sent and nobody is notified.
+
 ### ⌨️ Keyboard controls
 | Key | Action |
 |---|---|

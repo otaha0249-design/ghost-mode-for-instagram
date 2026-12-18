@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Ghost Mode for Instagram",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "Hide story views and DM Seen, keyboard controls, music on photo posts and a dark fantasy manga glass theme for Instagram.",
   "permissions": [
     "storage",
@@ -65,7 +65,8 @@
       ],
       "js": [
         "inject.js",
-        "music.js"
+        "music.js",
+        "notes.js"
       ],
       "run_at": "document_start",
       "world": "MAIN",

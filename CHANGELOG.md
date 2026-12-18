@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.0
+- Note times: open someone's note in your DMs to see when it was posted and how long ago. Switch in the popup:
+  Ghost → Extras → Note times.
+
 ## 2.0.0 — Dark Fantasy
 A complete visual redesign. Privacy, keyboard, music and chat features work exactly as before.
 

@@ -1,10 +1,10 @@
 // Ghost Mode 2.0 popup. Every control here changes a real setting in chrome.storage.local:
-//   stories, dms, theme, keys, music, fixChat  (on/off switches, as in version 1)
+//   stories, dms, theme, keys, music, fixChat, noteTime  (on/off switches)
 //   look       (appearance: wallpaper, sliders, accent, motion, advanced - see appearance.js)
 //   wallpaper  (your own image, as a data URL) + wallpaperName
 const IGG = window.IGG;
 const $ = (id) => document.getElementById(id);
-const SWITCHES = { stories: true, dms: true, theme: true, keys: true, music: true, fixChat: true };
+const SWITCHES = { stories: true, dms: true, theme: true, keys: true, music: true, fixChat: true, noteTime: true };
 const RULESETS = ["stories", "dms"];
 const PREVIEW_BLUR = 0.2; // the preview is ~1/6 of a screen wide: scale the blur down with it
 
@@ -77,6 +77,8 @@ Object.keys(SWITCHES).forEach((id) => {
       themeOn = on;
       render();
       hint(on ? "Theme on" : "Theme off");
+    } else if (id === "noteTime") {
+      hint(on ? "Shown the next time you open a note" : "Note times off");
     } else {
       hint("Reload Instagram to apply this");
     }
