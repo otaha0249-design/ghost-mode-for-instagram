@@ -143,12 +143,18 @@
   function makeButton() {
     btn = document.createElement("div");
     btn.setAttribute("role", "button");
+    // small dark glass tile, matching the theme's buttons
     btn.style.cssText =
-      "position:fixed;z-index:2147483646;width:32px;height:32px;border-radius:50%;" +
-      "background:rgba(38,38,38,.85);display:none;align-items:center;justify-content:center;" +
-      "cursor:pointer;transition:background .15s";
-    btn.onmouseenter = () => (btn.style.background = "rgba(60,60,60,.95)");
-    btn.onmouseleave = () => (btn.style.background = "rgba(38,38,38,.85)");
+      "position:fixed;z-index:2147483646;width:30px;height:30px;border-radius:9px;" +
+      "background:linear-gradient(180deg,rgba(255,255,255,.1),rgba(255,255,255,.03)),rgba(10,10,10,.55);" +
+      "-webkit-backdrop-filter:blur(8px) saturate(1.2);backdrop-filter:blur(8px) saturate(1.2);" +
+      "box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16),inset 0 .5px 0 rgba(255,255,255,.25),0 2px 8px -3px rgba(0,0,0,.6);" +
+      "display:none;align-items:center;justify-content:center;color:#e8e5df;" +
+      "cursor:pointer;transition:filter .15s, transform .12s";
+    btn.onmouseenter = () => (btn.style.filter = "brightness(1.25)");
+    btn.onmouseleave = () => { btn.style.filter = ""; btn.style.transform = ""; };
+    btn.onmousedown = () => (btn.style.transform = "scale(.94)");
+    btn.onmouseup = () => (btn.style.transform = "");
     icon = document.createElementNS(SVG, "svg");
     icon.setAttribute("viewBox", "0 0 24 24");
     icon.setAttribute("width", "16");

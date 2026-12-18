@@ -7,27 +7,27 @@
   let pending = false; // a scan is already queued
 
   // ---- settings ----------------------------------------------------------
+  let look = window.IGG.withDefaults();
   function apply(s) {
     on = s.theme !== false;
+    look = window.IGG.withDefaults(s.look);
     root.classList.toggle("igg-theme", on);
-    if (!on) themeShadows().catch(() => {}); // take the glass back out of other extensions' menus
-    if (s.wallpaper) {
-      // Your own wallpaper: shown as-is in black & white (only the built-in sketch is inverted)
-      root.style.setProperty("--igg-wallpaper", `url("${s.wallpaper}")`);
-      root.style.setProperty("--igg-wall-invert", "0");
-      root.style.setProperty("--igg-wall-brightness", ".55");
-      root.style.setProperty("--igg-wall-contrast", "1.15");
-    } else {
-      ["--igg-wallpaper", "--igg-wall-invert", "--igg-wall-brightness", "--igg-wall-contrast"].forEach((p) =>
-        root.style.removeProperty(p)
-      );
-    }
+    // colours, glass strength, speed... as CSS variables (theme.css reads them)
+    const vars = window.IGG.themeVars(look);
+    for (const k in vars) root.style.setProperty(k, vars[k]);
+    // Advanced switches: which parts get the glass
+    root.classList.toggle("igg-no-icons", !look.icons);
+    root.classList.toggle("igg-no-buttons", !look.buttons);
+    root.classList.toggle("igg-no-bars", !look.bars);
+    root.classList.toggle("igg-no-refract", !look.refract);
+    root.classList.toggle("igg-still", !look.anim);
+    if (!on || !look.shadowDom) themeShadows(true).catch(() => {}); // take the glass back out of other extensions' menus
     if (on) schedule();
   }
-  const DEFAULTS = { theme: true, wallpaper: null };
+  const DEFAULTS = { theme: true, look: null };
   chrome.storage.local.get(DEFAULTS, apply);
   chrome.storage.onChanged.addListener((c) => {
-    if (c.theme || c.wallpaper) chrome.storage.local.get(DEFAULTS, apply);
+    if (c.theme || c.look) chrome.storage.local.get(DEFAULTS, apply);
   });
 
   // ---- refraction filter used by the glass bars ---------------------------
@@ -137,6 +137,8 @@
     const alpha = parts.length > 3 ? parts[3] : 1;
     if (alpha < 0.05) return; // plain text links stay as they are
     el.classList.add("igg-btn");
+    // Instagram's blue main buttons (Follow, Send, Log in...) become the accent colour
+    if (alpha > 0.5 && parts[2] > parts[0] + 80) el.classList.add("igg-btn-main");
   }
 
   // Input bars: DM composer, search, comment box
@@ -194,35 +196,39 @@
         if (getComputedStyle(n).position === "fixed" && r.height >= innerHeight * 0.6) { frame = n; break; }
       }
       const panel = frame || tall;
-      if (panel) panel.classList.add("igg-drawer");
+      if (panel) {
+        panel.classList.add("igg-drawer");
+        title.classList.add("igg-serif");
+      }
     }
   }
 
   // Other extensions can draw their own Instagram menus inside a sealed "shadow" section
   // (e.g. the left icon strip). Give those the same glass: copy the glass styles in and mark icons.
-  let shadowCssText = null;
+  let rawCss = null;
   async function getShadowCss() {
-    if (shadowCssText == null) {
-      const css = await (await fetch(chrome.runtime.getURL("theme.css"))).text();
-      // inside a shadow section there is no <html>, so drop that prefix from the rules
-      shadowCssText = css.replace(/html\.igg-theme\s+/g, "");
-    }
-    return shadowCssText;
+    if (rawCss == null) rawCss = await (await fetch(chrome.runtime.getURL("theme.css"))).text();
+    // Inside a shadow section there is no <html>: rules that start with html.<classes> keep
+    // working only while <html> has those classes right now (":not(*)" never matches)
+    return rawCss.replace(/html((?:\.[\w-]+)+)\s+/g, (m, cls) =>
+      cls.split(".").filter(Boolean).every((c) => root.classList.contains(c)) ? "" : ":not(*) "
+    );
   }
   function shadowRoots() {
     const hosts = [...document.documentElement.children, ...(document.body ? document.body.children : [])];
     return hosts.filter((h) => h.shadowRoot && h.id !== "igg-defs").map((h) => h.shadowRoot);
   }
-  async function themeShadows() {
+  async function themeShadows(remove = false) {
     for (const sr of shadowRoots()) {
       let style = sr.getElementById("igg-shadow-style");
-      if (!on) { if (style) style.remove(); continue; }
+      if (remove || !on || !look.shadowDom) { if (style) style.remove(); continue; }
+      const css = await getShadowCss();
       if (!style) {
         style = document.createElement("style");
         style.id = "igg-shadow-style";
-        style.textContent = await getShadowCss();
         sr.appendChild(style);
       }
+      if (style.textContent !== css) style.textContent = css; // only when a setting changed
       sr.querySelectorAll("svg:not([data-igg])").forEach(markIcon);
     }
   }
@@ -238,7 +244,55 @@
       .forEach(markBar);
     markPanels();
     markDrawers();
+    markActiveNav(document);
+    for (const sr of shadowRoots()) markActiveNav(sr);
+    const name = document.querySelector("main header h2");
+    if (name) name.classList.add("igg-serif");
   }
+
+  // The page you're on gets a small accent mark next to its icon in the left menu
+  function samePage(href) {
+    try {
+      const u = new URL(href, location.href);
+      if (u.origin !== location.origin) return false;
+      const a = u.pathname.replace(/\/+$/, "") || "/";
+      const b = location.pathname.replace(/\/+$/, "") || "/";
+      if (a === "/") return b === "/";
+      return b === a || b.startsWith(a + "/");
+    } catch (e) { return false; }
+  }
+  // Side menus drawn by other extensions use buttons instead of links: recognise the page
+  // from the icon's name (e.g. "lucide-house")
+  const ICON_PAGES = { house: "/", home: "/", "square-play": "/reels/", clapperboard: "/reels/", send: "/direct/inbox/",
+    "message-circle": "/direct/inbox/", search: "/explore/", compass: "/explore/" };
+  function iconPage(el) {
+    const svg = el._iggIcon || el.querySelector("svg");
+    const cls = svg && svg.getAttribute("class");
+    if (!cls) return null;
+    for (const name in ICON_PAGES) if (cls.split(/\s+/).includes("lucide-" + name)) return ICON_PAGES[name];
+    return null;
+  }
+  function markActiveNav(scope) {
+    for (const el of scope.querySelectorAll(".igg-glass")) {
+      if (el._iggMenu === undefined) { // measured once: menu items don't move
+        const r = el.getBoundingClientRect();
+        if (!r.width) continue;
+        el._iggMenu = r.left < 260 && r.height < 80; // the left navigation column
+      }
+      const inMenu = el._iggMenu;
+      if (!inMenu) { if (el.classList.contains("igg-on")) el.classList.remove("igg-on"); continue; }
+      let href = el.tagName === "A" ? el.getAttribute("href") : null;
+      if (!href && inMenu) href = iconPage(el);
+      const on = inMenu && !!href && href !== "#" && (samePage(href) ||
+        (href.startsWith("/direct/") && location.pathname.startsWith("/direct/")));
+      el.classList.toggle("igg-on", on);
+    }
+  }
+  // Instagram changes pages without reloading: re-check the active mark when the address changes
+  let lastPath = location.pathname;
+  setInterval(() => {
+    if (location.pathname !== lastPath) { lastPath = location.pathname; if (on) schedule(); }
+  }, 500);
 
   // Re-scan when Instagram adds new things, at most a few times a second
   function schedule() {
@@ -246,7 +300,8 @@
     pending = true;
     setTimeout(() => {
       pending = false;
-      (window.requestIdleCallback || setTimeout)(scan);
+      if (window.requestIdleCallback) requestIdleCallback(scan, { timeout: 1000 });
+      else setTimeout(scan);
     }, 250);
   }
   // Panels (Notifications/Search) are checked almost immediately, so they never flash see-through

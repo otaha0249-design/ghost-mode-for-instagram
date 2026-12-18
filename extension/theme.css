@@ -1,25 +1,25 @@
 /* =====================================================================
-   Ghost Mode for Instagram - Manga Glass theme
+   Ghost Mode 2.0: the look of Instagram
    Only active while <html> has the class "igg-theme" (set by theme.js).
-   Look only: no layout, sizes or behaviour of Instagram are changed.
+   Look only: Instagram's layout, sizes and behaviour are not changed.
+
+   Settings arrive as CSS variables on <html> (see appearance.js):
+     --igg-accent / --igg-bubble / --igg-link   "R, G, B" colours
+     --igg-g, --igg-edge, --igg-shine, --igg-shade   glass strength (1 = normal)
+     --igg-gblur   glass blur        --igg-panel-a   how solid panels are
+     --igg-speed   animation speed (0 = off)   --igg-lift   hover lift on/off
    ===================================================================== */
 
 html.igg-theme {
-  /* ---- Theme knobs ---- */
-  --igg-wall-blur: 5px;
-  --igg-wall-brightness: .95;
-  --igg-wall-contrast: 1.15;
-  --igg-wall-invert: 0;            /* set to 1 to turn a light pencil sketch into white ink on black */
-  --igg-wall-dim: .4;              /* black layer on top of the art */
-  --igg-glass-tint: rgba(255, 255, 255, .055);
-  --igg-glass-tint-hover: rgba(255, 255, 255, .10);
-  --igg-glass-edge: rgba(255, 255, 255, .16);
-  --igg-glass-shine: rgba(255, 255, 255, .55);
-  --igg-glass-blur: 10px;
   --igg-ease: cubic-bezier(.2, .8, .2, 1);
+  --igg-black: 8, 8, 8;
+  --igg-ink: 232, 229, 223;      /* manga white */
+  --igg-ash: 165, 165, 165;
+  --igg-serif: "Palatino Linotype", "Book Antiqua", Palatino, "URW Palladio L", Georgia, serif;
 
-  background: #050506 !important;
+  background: rgb(var(--igg-black)) !important;
   color-scheme: dark;
+  accent-color: rgb(var(--igg-accent, 165, 31, 43));
 }
 
 /* ---------------------------------------------------------------------
@@ -35,36 +35,56 @@ html.igg-theme .__fb-light-mode,
 html.igg-theme [style*="--ig-primary-background"] /* mini chat sets its colours inline */ {
   /* page, sidebar, cards, chat panels */
   --ig-primary-background: 0, 0, 0, 0 !important;
-  --ig-secondary-background: 255, 255, 255, .06 !important;
-  --ig-highlight-background: 255, 255, 255, .08 !important;
-  --ig-elevated-background: 22, 22, 26 !important;          /* menus/pop-ups stay solid enough to read */
-  --ig-elevated-highlight-background: 48, 48, 54 !important;
-  --ig-separator: 255, 255, 255, .08 !important;
-  --ig-elevated-separator: 255, 255, 255, .1 !important;
-  --ig-stroke: 255, 255, 255, .14 !important;
-  --ig-hover-overlay: 255, 255, 255, .07 !important;
-  --ig-background-always-dark-blur: rgba(10, 10, 12, .55) !important;
+  --ig-secondary-background: 255, 255, 255, .055 !important;
+  --ig-highlight-background: 255, 255, 255, .075 !important;
+  --ig-elevated-background: 17, 17, 17 !important;          /* menus/pop-ups stay solid enough to read */
+  --ig-elevated-highlight-background: 40, 40, 42 !important;
+  --ig-separator: 255, 255, 255, .07 !important;
+  --ig-elevated-separator: 255, 255, 255, .09 !important;
+  --ig-stroke: 255, 255, 255, .13 !important;
+  --ig-hover-overlay: 255, 255, 255, .06 !important;
+  --ig-background-always-dark-blur: rgba(8, 8, 8, .55) !important;
 
-  /* text - always light on the dark manga background */
-  --ig-primary-text: 240, 240, 243 !important;
-  --ig-secondary-text: 165, 165, 172 !important;
-  --ig-tertiary-text: 125, 125, 132 !important;
-  --primary-text: #f0f0f3 !important;
-  --secondary-text: #a5a5ac !important;
-  --primary-icon: #f0f0f3 !important;
-  --secondary-icon: #a5a5ac !important;
-  --ig-primary-icon: 245, 245, 248 !important;
-  --ig-secondary-icon: 170, 170, 178 !important;
-  --ig-tertiary-icon: 125, 125, 132 !important;
-  --ig-input-text-and-icon-primary: 245, 245, 248 !important;
-  --ig-input-text-and-icon-secondary: 165, 165, 172 !important;
-  --fds-primary-icon: #f5f5f8 !important;
+  /* text: manga white on the dark art */
+  --ig-primary-text: var(--igg-ink) !important;
+  --ig-secondary-text: 165, 165, 165 !important;
+  --ig-tertiary-text: 122, 122, 124 !important;
+  --primary-text: rgb(var(--igg-ink)) !important;
+  --secondary-text: #a5a5a5 !important;
+  --primary-icon: rgb(var(--igg-ink)) !important;
+  --secondary-icon: #a5a5a5 !important;
+  --ig-primary-icon: var(--igg-ink) !important;
+  --ig-secondary-icon: 170, 170, 172 !important;
+  --ig-tertiary-icon: 122, 122, 124 !important;
+  --ig-input-text-and-icon-primary: var(--igg-ink) !important;
+  --ig-input-text-and-icon-secondary: 165, 165, 165 !important;
+  --fds-primary-icon: rgb(var(--igg-ink)) !important;
+
+  /* links and Instagram's blue: the accent, kept light enough to read */
+  --ig-link: var(--igg-link) !important;
+  --ig-primary-button: var(--igg-link) !important;
+  --ig-primary-button-hover: var(--igg-link) !important;
+  --ig-focus-stroke: var(--igg-accent) !important;
+  --blue-5: var(--igg-link) !important;
+  --ig-colors-button-borderless-text: var(--igg-link) !important;
+  --ig-colors-button-borderless-text-hover: var(--igg-link) !important;
+  --ig-colors-button-primary-link-text: var(--igg-link) !important;
+  --ig-colors-link-text: var(--igg-link) !important;
+  --ig-colors-button-primary-background: var(--igg-bubble) !important;
+  --ig-temporary-highlight: var(--igg-accent) !important;
+  --primary-button-background: rgb(var(--igg-bubble)) !important;
+  --primary-deemphasized-button-background: rgba(var(--igg-accent), .18) !important;
+  --primary-deemphasized-button-text: rgb(var(--igg-link)) !important;
+  --blue-link: rgb(var(--igg-link)) !important;
+  --decorative-ig-blue: rgb(var(--igg-link)) !important;
+  --switch-active: rgb(var(--igg-accent)) !important;
+  --text-highlight: rgba(var(--igg-accent), .45) !important;
 
   /* Messenger / DM surfaces */
   --web-wash: transparent !important;
   --wash: transparent !important;
   --surface-background: transparent !important;
-  --card-background: rgba(16, 16, 19, .55) !important;
+  --card-background: rgba(14, 14, 14, calc(.55 * var(--igg-panel-a) / .62)) !important;
   --card-background-flat: rgba(255, 255, 255, .04) !important;
   --messenger-card-background: transparent !important;
   --nav-bar-background: transparent !important;
@@ -74,20 +94,20 @@ html.igg-theme [style*="--ig-primary-background"] /* mini chat sets its colours 
   --WDS-surface-emphasized: rgba(255, 255, 255, .06) !important;
   --WDS-surface-highlight: rgba(255, 255, 255, .08) !important;
   --WDS-surface-pressed: rgba(255, 255, 255, .12) !important;
-  --popover-background: rgba(18, 18, 22, .96) !important;
+  --popover-background: rgba(17, 17, 17, .96) !important;
   --text-input-bar-background: rgba(255, 255, 255, .06) !important;
   --input-background: rgba(255, 255, 255, .06) !important;
 
-  /* chat bubbles: incoming = deep graphite, outgoing = frosted silver */
-  --chat-incoming-message-bubble-background-color: rgba(26, 26, 31, .78) !important;
-  --WDS-systems-bubble-surface-incoming: rgba(26, 26, 31, .78) !important;
-  --WDS-systems-bubble-surface-incoming-RGB: 26, 26, 31 !important;
-  --chat-outgoing-message-bubble-background-color: rgba(120, 120, 135, .42) !important;
-  --WDS-systems-bubble-surface-outgoing: rgba(120, 120, 135, .42) !important;
-  --WDS-systems-bubble-surface-outgoing-RGB: 120, 120, 135 !important;
+  /* chat bubbles: received = charcoal glass, sent = the accent's dark wine */
+  --chat-incoming-message-bubble-background-color: rgba(25, 25, 25, .8) !important;
+  --WDS-systems-bubble-surface-incoming: rgba(25, 25, 25, .8) !important;
+  --WDS-systems-bubble-surface-incoming-RGB: 25, 25, 25 !important;
+  --chat-outgoing-message-bubble-background-color: rgba(var(--igg-bubble), .86) !important;
+  --WDS-systems-bubble-surface-outgoing: rgba(var(--igg-bubble), .86) !important;
+  --WDS-systems-bubble-surface-outgoing-RGB: var(--igg-bubble) !important;
   --chat-replied-message-background-color: rgba(255, 255, 255, .05) !important;
-  --ig-incoming-message-bubble: 30, 30, 36 !important;
-  --ig-outgoing-message-bubble: 86, 86, 104 !important;   /* muted slate instead of bright blue */
+  --ig-incoming-message-bubble: 27, 27, 27 !important;
+  --ig-outgoing-message-bubble: var(--igg-bubble) !important;
 
   /* Instagram DM (igd) surfaces: let the wallpaper through */
   --igd-thread-background-color: transparent !important;
@@ -96,46 +116,61 @@ html.igg-theme [style*="--ig-primary-background"] /* mini chat sets its colours 
   --igd-composer-input-background-color: transparent !important;
   --igd-composer-border-color: transparent !important;
   --chat-composer-background-color: transparent !important;
-  --igd-thread-separator-color: rgba(255, 255, 255, .08) !important;
+  --igd-thread-separator-color: rgba(255, 255, 255, .07) !important;
 }
 
 html.igg-theme body { background: transparent !important; }
+html.igg-theme ::selection { background: rgba(var(--igg-accent), .5); color: #fff; }
 
 /* ---------------------------------------------------------------------
-   2. Manga wallpaper (blurred, dimmed, monochrome) + ink atmosphere
+   2. Wallpaper layer (built by wallpaper.js, sits under the whole page)
    --------------------------------------------------------------------- */
-html.igg-theme::before,
-html.igg-theme::after {
-  content: "";
+#igg-wall { display: none; }
+html.igg-theme #igg-wall {
+  display: block;
   position: fixed;
-  pointer-events: none;
-  z-index: -1;
-}
-html.igg-theme::before {
-  inset: calc(var(--igg-wall-blur) * -3);          /* hide blurred edges */
-  background: var(--igg-wallpaper, url("chrome-extension://__MSG_@@extension_id__/wallpapers/default.jpg")) center 30% / cover no-repeat;
-  filter: grayscale(1) invert(var(--igg-wall-invert)) contrast(var(--igg-wall-contrast))
-          brightness(var(--igg-wall-brightness)) blur(var(--igg-wall-blur));
-  transform: translateZ(0);                        /* own layer: no repaint while scrolling */
-}
-html.igg-theme::after {
   inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+  background: rgb(var(--igg-black));
+}
+#igg-wall > * { position: absolute; inset: 0; }
+#igg-wall .igg-w-drift,
+#igg-wall .igg-w-para { position: absolute; inset: 0; will-change: transform; }
+#igg-wall .igg-w-para { transition: opacity .4s ease; }
+#igg-wall .igg-w-img {
+  position: absolute;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity calc(.8s * max(var(--igg-speed), .01)) ease;
+}
+#igg-wall .igg-w-img.igg-in { opacity: 1; }
+#igg-wall .igg-w-particles { width: 100%; height: 100%; }
+/* fine manga screentone */
+#igg-wall .igg-w-tone {
+  background: radial-gradient(rgba(255, 255, 255, .07) .7px, transparent 1.1px) 0 0 / 4px 4px;
+  opacity: var(--igg-tone, .5);
+}
+/* paper grain */
+#igg-wall .igg-w-grain {
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.18'/></svg>");
+  opacity: var(--igg-grain, .5);
+}
+/* vignette + overall dim so text stays readable */
+#igg-wall .igg-w-shade {
   background:
-    /* paper grain */
-    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.09'/></svg>"),
-    /* screentone dots */
-    radial-gradient(rgba(255, 255, 255, .045) .7px, transparent 1.1px) 0 0 / 4px 4px,
-    /* vignette */
-    radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0, 0, 0, .75) 100%),
-    /* overall dim so text stays readable */
-    rgba(0, 0, 0, var(--igg-wall-dim));
+    radial-gradient(ellipse at 50% 40%, transparent 35%, rgba(0, 0, 0, var(--igg-vig, .75)) 100%),
+    rgba(0, 0, 0, var(--igg-dim, .4));
 }
 
 /* ---------------------------------------------------------------------
-   3. Liquid glass - icons (v2: compact, hairline, delicate)
+   3. Liquid glass icons: compact tiles that hug each icon
    theme.js puts .igg-glass on the holder of each icon and measures where
-   the icon is. The glass is a small rounded tile hugging the icon, drawn
-   in ::before / ::after only, so nothing moves or resizes.
+   the icon is. The tile is drawn in ::before / ::after only, so nothing
+   moves or resizes.
    --------------------------------------------------------------------- */
 html.igg-theme .igg-rel { position: relative; }
 html.igg-theme .igg-glass { isolation: isolate; }
@@ -153,93 +188,128 @@ html.igg-theme .igg-glass::after {
   pointer-events: none;
 }
 
-/* the glass body: barely-there frost, hairline edge, faint top light */
+/* the glass body: light frost, hairline edge, faint top light */
 html.igg-theme .igg-glass::before {
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, .07) 0%, rgba(255, 255, 255, .015) 55%, rgba(255, 255, 255, .03) 100%);
-  -webkit-backdrop-filter: blur(6px) saturate(1.2);
-  backdrop-filter: blur(6px) saturate(1.2);
+  background: linear-gradient(180deg,
+    rgba(255, 255, 255, calc(.07 * var(--igg-g, 1))) 0%,
+    rgba(255, 255, 255, calc(.015 * var(--igg-g, 1))) 55%,
+    rgba(255, 255, 255, calc(.03 * var(--igg-g, 1))) 100%);
+  -webkit-backdrop-filter: blur(var(--igg-gblur, 6px)) saturate(1.2);
+  backdrop-filter: blur(var(--igg-gblur, 6px)) saturate(1.2);
   box-shadow:
-    inset 0 0 0 .5px rgba(255, 255, 255, .11),   /* hairline edge */
-    inset 0 .5px 0 rgba(255, 255, 255, .20),      /* thin top reflection */
-    0 2px 6px -3px rgba(0, 0, 0, .45);            /* just enough to float */
-  transition: background-color .25s ease, box-shadow .25s ease;
+    inset 0 0 0 .5px rgba(255, 255, 255, calc(.11 * var(--igg-edge, 1))),   /* hairline edge */
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.2 * var(--igg-shine, 1))),     /* thin top reflection */
+    0 2px 6px -3px rgba(0, 0, 0, calc(.45 * var(--igg-shade, 1)));         /* just enough to float */
+  transition:
+    background-color calc(.22s * var(--igg-speed, 1)) ease,
+    box-shadow calc(.22s * var(--igg-speed, 1)) ease,
+    transform calc(.2s * var(--igg-speed, 1)) var(--igg-ease);
 }
 
 /* tiny specular glint in the top-left corner */
 html.igg-theme .igg-glass::after {
-  background: radial-gradient(40% 28% at 26% 6%, rgba(255, 255, 255, .35), transparent 70%);
+  background: radial-gradient(40% 28% at 26% 6%, rgba(255, 255, 255, calc(.35 * var(--igg-shine, 1))), transparent 70%);
   opacity: .35;
-  transition: opacity .25s ease;
+  transition: opacity calc(.22s * var(--igg-speed, 1)) ease;
 }
 
-/* hover: a touch brighter, the edge catches a little more light. No lift, no glow. */
+/* hover: a touch brighter, the edge catches more light, a half-pixel lift */
 html.igg-theme .igg-glass:hover::before,
 html.igg-theme :is(a, button, [role="button"], [role="link"], [role="tab"]):hover .igg-glass::before {
-  background-color: rgba(255, 255, 255, .045);
+  background-color: rgba(255, 255, 255, calc(.045 * var(--igg-g, 1)));
   box-shadow:
-    inset 0 0 0 .5px rgba(255, 255, 255, .17),
-    inset 0 .5px 0 rgba(255, 255, 255, .28),
-    0 2px 6px -3px rgba(0, 0, 0, .45);
+    inset 0 0 0 .5px rgba(255, 255, 255, calc(.18 * var(--igg-edge, 1))),
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.3 * var(--igg-shine, 1))),
+    0 3px 8px -4px rgba(0, 0, 0, calc(.5 * var(--igg-shade, 1)));
+  transform: translateY(calc(-.5px * var(--igg-lift, 1)));
 }
 html.igg-theme .igg-glass:hover::after,
 html.igg-theme :is(a, button, [role="button"], [role="link"], [role="tab"]):hover .igg-glass::after {
   opacity: .6;
 }
 
-/* press: brief inner highlight, then back */
+/* press: tiny squeeze, then back */
 html.igg-theme .igg-glass:active::before,
 html.igg-theme :is(a, button, [role="button"], [role="link"]):active .igg-glass::before {
-  background-color: rgba(255, 255, 255, .08);
+  background-color: rgba(255, 255, 255, calc(.08 * var(--igg-g, 1)));
+  transform: scale(calc(1 - .06 * var(--igg-lift, 1)));
   transition-duration: .08s;
 }
+html.igg-theme .igg-glass svg {
+  filter: drop-shadow(0 .5px .5px rgba(0, 0, 0, .35));
+  transition: transform calc(.18s * var(--igg-speed, 1)) var(--igg-ease);
+}
+html.igg-theme .igg-glass:active svg { transform: scale(calc(1 - .06 * var(--igg-lift, 1))); }
 
-/* icons stay crisp on top */
-html.igg-theme .igg-glass svg { filter: drop-shadow(0 .5px .5px rgba(0, 0, 0, .35)); }
+/* the page you're on: accent-tinted tile + a short accent mark to its left */
+html.igg-theme .igg-glass.igg-on::before {
+  background: linear-gradient(180deg, rgba(var(--igg-accent), .2), rgba(var(--igg-accent), .07));
+  box-shadow:
+    inset 0 0 0 .5px rgba(var(--igg-accent), .55),
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.22 * var(--igg-shine, 1))),
+    0 2px 8px -3px rgba(var(--igg-accent), calc(.35 * var(--igg-shade, 1)));
+}
+html.igg-theme .igg-glass.igg-on::after {
+  left: calc(var(--igg-cx, 50%) - var(--igg-size, 30px) / 2 - 7px);
+  top: calc(var(--igg-cy, 50%) - 7px);
+  width: 2px;
+  height: 14px;
+  border-radius: 2px;
+  background: rgb(var(--igg-accent));
+  opacity: 1;
+  box-shadow: 0 0 6px rgba(var(--igg-accent), .55);
+}
 
 /* ---------------------------------------------------------------------
    4. Glass text buttons (Follow, Send, Message, Edit profile ...)
    --------------------------------------------------------------------- */
 html.igg-theme .igg-btn {
-  background: linear-gradient(180deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .04)) !important;
-  -webkit-backdrop-filter: blur(6px) saturate(1.2);
-  backdrop-filter: blur(6px) saturate(1.2);
+  background: linear-gradient(180deg, rgba(255, 255, 255, calc(.09 * var(--igg-g, 1))), rgba(255, 255, 255, calc(.04 * var(--igg-g, 1)))) !important;
+  -webkit-backdrop-filter: blur(var(--igg-gblur, 6px)) saturate(1.2);
+  backdrop-filter: blur(var(--igg-gblur, 6px)) saturate(1.2);
   box-shadow:
-    inset 0 0 0 .5px rgba(255, 255, 255, .13),
-    inset 0 .5px 0 rgba(255, 255, 255, .22) !important;
-  color: #f4f4f6 !important;
-  transition: filter .25s ease !important;
+    inset 0 0 0 .5px rgba(255, 255, 255, calc(.13 * var(--igg-edge, 1))),
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.22 * var(--igg-shine, 1))) !important;
+  color: rgb(var(--igg-ink)) !important;
+  transition: filter calc(.2s * var(--igg-speed, 1)) ease, transform calc(.12s * var(--igg-speed, 1)) ease !important;
 }
 html.igg-theme .igg-btn * { color: inherit !important; }
-html.igg-theme .igg-btn:hover { filter: brightness(1.12); }
-html.igg-theme .igg-btn:active { filter: brightness(1.2); }
+/* Instagram's blue main buttons: restrained accent glass */
+html.igg-theme .igg-btn.igg-btn-main {
+  background: linear-gradient(180deg, rgba(var(--igg-bubble), .95), rgba(var(--igg-bubble), .78)) !important;
+  box-shadow:
+    inset 0 0 0 .5px rgba(var(--igg-accent), .7),
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.2 * var(--igg-shine, 1))) !important;
+}
+html.igg-theme .igg-btn:hover { filter: brightness(1.14); }
+html.igg-theme .igg-btn:active { filter: brightness(1.22); transform: scale(calc(1 - .02 * var(--igg-lift, 1))); }
 
 /* ---------------------------------------------------------------------
    5. Glass input bars (DM composer, search, comments)
    --------------------------------------------------------------------- */
 html.igg-theme .igg-bar {
-  background: linear-gradient(170deg, rgba(255, 255, 255, .09), rgba(255, 255, 255, .035) 60%) !important;
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  backdrop-filter: blur(18px) saturate(1.4);
+  background: linear-gradient(170deg, rgba(255, 255, 255, calc(.08 * var(--igg-g, 1))), rgba(255, 255, 255, calc(.03 * var(--igg-g, 1))) 60%) !important;
+  -webkit-backdrop-filter: blur(calc(var(--igg-gblur, 6px) * 3)) saturate(1.3);
+  backdrop-filter: blur(calc(var(--igg-gblur, 6px) * 3)) saturate(1.3);
   border-color: transparent !important;
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .28),
-    inset 0 -1px 0 rgba(255, 255, 255, .06),
-    inset 0 0 0 1px rgba(255, 255, 255, .13),
-    0 10px 30px -14px rgba(0, 0, 0, .8) !important;
-  transition: box-shadow .35s var(--igg-ease), background .35s var(--igg-ease);
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.26 * var(--igg-shine, 1))),
+    inset 0 0 0 .5px rgba(255, 255, 255, calc(.14 * var(--igg-edge, 1))),
+    0 10px 30px -14px rgba(0, 0, 0, calc(.8 * var(--igg-shade, 1))) !important;
+  transition: box-shadow calc(.3s * var(--igg-speed, 1)) var(--igg-ease);
 }
+/* typing: a thin accent line lights the edge */
 html.igg-theme .igg-bar:focus-within {
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .4),
-    inset 0 0 0 1px rgba(255, 255, 255, .26),
-    0 0 0 4px rgba(255, 255, 255, .05),
-    0 12px 34px -14px rgba(0, 0, 0, .85) !important;
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.32 * var(--igg-shine, 1))),
+    inset 0 0 0 .5px rgba(var(--igg-accent), .75),
+    0 0 0 3px rgba(var(--igg-accent), .12),
+    0 12px 34px -14px rgba(0, 0, 0, calc(.85 * var(--igg-shade, 1))) !important;
 }
 /* refraction (Chromium): bends the wallpaper slightly at the bar's edges */
 @supports (backdrop-filter: url(#igg-refract)) {
   html.igg-theme .igg-bar {
-    backdrop-filter: url(#igg-refract) blur(18px) saturate(1.4);
+    backdrop-filter: url(#igg-refract) blur(calc(var(--igg-gblur, 6px) * 3)) saturate(1.3);
   }
 }
 
@@ -249,37 +319,95 @@ html.igg-theme .igg-bar:focus-within {
 html.igg-theme [role="dialog"],
 html.igg-theme [role="menu"],
 html.igg-theme [role="listbox"] {
-  --ig-elevated-background: 18, 18, 22 !important;
+  --ig-elevated-background: 17, 17, 17 !important;
 }
 html.igg-theme .igg-panel {
-  background: rgba(14, 14, 17, .62) !important;
-  -webkit-backdrop-filter: blur(24px) saturate(1.3);
-  backdrop-filter: blur(24px) saturate(1.3);
+  background: rgba(14, 14, 14, var(--igg-panel-a, .62)) !important;
+  -webkit-backdrop-filter: blur(calc(var(--igg-gblur, 6px) * 4)) saturate(1.25);
+  backdrop-filter: blur(calc(var(--igg-gblur, 6px) * 4)) saturate(1.25);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, .18),
-    inset 0 0 0 1px rgba(255, 255, 255, .09),
-    0 24px 60px -20px rgba(0, 0, 0, .9) !important;
+    inset 0 .5px 0 rgba(255, 255, 255, calc(.16 * var(--igg-shine, 1))),
+    inset 0 0 0 .5px rgba(255, 255, 255, calc(.1 * var(--igg-edge, 1))),
+    0 24px 60px -20px rgba(0, 0, 0, calc(.9 * var(--igg-shade, 1))) !important;
 }
 
-/* Notifications / Search slide-out panels: solid dark frosted glass so their text is easy to read
-   (strong blur + dark tint hides the feed behind them) */
+/* Notifications / Search slide-out panels: dark frosted glass so their text is easy to read */
 html.igg-theme .igg-drawer {
-  background: linear-gradient(180deg, rgba(14, 14, 17, .88), rgba(9, 9, 11, .92)) !important;
-  -webkit-backdrop-filter: blur(32px) saturate(1.15) brightness(.75);
-  backdrop-filter: blur(32px) saturate(1.15) brightness(.75);
+  background: linear-gradient(180deg,
+    rgba(14, 14, 14, min(.97, calc(.26 + var(--igg-panel-a, .62)))),
+    rgba(8, 8, 8, min(.98, calc(.3 + var(--igg-panel-a, .62))))) !important;
+  -webkit-backdrop-filter: blur(32px) saturate(1.1) brightness(.75);
+  backdrop-filter: blur(32px) saturate(1.1) brightness(.75);
   box-shadow:
-    inset -.5px 0 0 rgba(255, 255, 255, .10),   /* hairline edge on the open side */
-    inset .5px 0 0 rgba(255, 255, 255, .05),
+    inset -.5px 0 0 rgba(255, 255, 255, .1),
     16px 0 48px -16px rgba(0, 0, 0, .8) !important;
+}
+/* a thin accent line draws down the open edge when the panel appears */
+html.igg-theme .igg-drawer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 1px;
+  height: 100%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(var(--igg-accent), .75) 30%, rgba(var(--igg-accent), .2) 75%, transparent);
+  transform-origin: top;
+  animation: igg-draw-line calc(.7s * var(--igg-speed, 1)) var(--igg-ease) both;
+}
+@keyframes igg-draw-line { from { transform: scaleY(0); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+
+/* ---------------------------------------------------------------------
+   7. Feed, profile, typography
+   --------------------------------------------------------------------- */
+/* feed posts: a quiet charcoal backing, no heavy borders */
+html.igg-theme main article {
+  background: rgba(8, 8, 8, calc(.42 * var(--igg-panel-a, .62)));
+  border-radius: 10px;
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .05);
+}
+/* selected profile tab: a crimson hairline instead of a white one */
+html.igg-theme main [role="tablist"] [role="tab"][aria-selected="true"] {
+  border-top-color: rgb(var(--igg-accent)) !important;
+  box-shadow: inset 0 1px 0 rgb(var(--igg-accent));
+}
+/* a few headings in the serif (profile name, panel titles) */
+html.igg-theme .igg-serif {
+  font-family: var(--igg-serif) !important;
+  letter-spacing: .02em;
 }
 
 /* scrollbars to match */
 html.igg-theme ::-webkit-scrollbar { width: 8px; height: 8px; }
-html.igg-theme ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .14); border-radius: 8px; }
+html.igg-theme ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .13); border-radius: 8px; }
+html.igg-theme ::-webkit-scrollbar-thumb:hover { background: rgba(var(--igg-accent), .55); }
 html.igg-theme ::-webkit-scrollbar-track { background: transparent; }
 
-/* reduce motion if the system asks for it */
+/* ---------------------------------------------------------------------
+   8. Advanced switches (popup -> Motion -> Advanced)
+   --------------------------------------------------------------------- */
+html.igg-no-icons .igg-glass::before,
+html.igg-no-icons .igg-glass:not(.igg-on)::after { display: none; }
+html.igg-no-buttons .igg-btn {
+  background: rgba(255, 255, 255, .08) !important;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: none !important;
+}
+html.igg-no-bars .igg-bar {
+  background: rgba(255, 255, 255, .06) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+  box-shadow: inset 0 0 0 .5px rgba(255, 255, 255, .12) !important;
+}
+html.igg-no-refract .igg-bar {
+  -webkit-backdrop-filter: blur(calc(var(--igg-gblur, 6px) * 3)) saturate(1.3);
+  backdrop-filter: blur(calc(var(--igg-gblur, 6px) * 3)) saturate(1.3);
+}
+
+/* animations off (popup) or reduced motion (system setting) */
+html.igg-still .igg-drawer::after { animation: none; }
 @media (prefers-reduced-motion: reduce) {
-  html.igg-theme .igg-glass::before, html.igg-theme .igg-glass::after,
-  html.igg-theme .igg-btn, html.igg-theme .igg-bar { transition: none !important; }
+  html.igg-theme .igg-glass::before, html.igg-theme .igg-glass::after, html.igg-theme .igg-glass svg,
+  html.igg-theme .igg-btn, html.igg-theme .igg-bar { transition: none !important; transform: none !important; }
+  html.igg-theme .igg-drawer::after { animation: none; }
+  #igg-wall .igg-w-img { transition: none; }
 }

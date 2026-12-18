@@ -1,0 +1,16 @@
+/* Ghost Mode 2.0 - slow, quiet motion for the wallpaper layer.
+   wallpaper.js adds .igg-drifting only when animations and "Slow drift" are on. */
+#igg-wall .igg-w-drift.igg-drifting {
+  animation: igg-drift 64s ease-in-out infinite alternate;
+}
+@keyframes igg-drift {
+  from { transform: scale(1) translate3d(0, 0, 0); }
+  to   { transform: scale(1.045) translate3d(-.8%, -.5%, 0); }
+}
+/* the theme fading in when it is switched on */
+html.igg-theme #igg-wall { animation: igg-wall-in calc(.6s * max(var(--igg-speed, 1), .01)) ease both; }
+@keyframes igg-wall-in { from { opacity: 0; } to { opacity: 1; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #igg-wall .igg-w-drift.igg-drifting, html.igg-theme #igg-wall { animation: none; }
+}
