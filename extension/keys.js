@@ -1,5 +1,6 @@
 // Keybinds for all of Instagram (feed, posts, post pop-ups, reels):
-//   W = previous, S = next, Space = pause/play, Space Space = like/unlike.
+//   W = previous, S = next, A/D = previous/next picture (or post, in a pop-up with one picture),
+//   Space = pause/play, Space Space = like/unlike.
 (function () {
   let enabled = true;
   chrome.storage.local.get({ keys: true }, (s) => (enabled = s.keys));
@@ -155,24 +156,33 @@
   }
 
   // ---- A / D: previous / next picture in a multi-picture post ---------------
-  function slide(dir) {
-    const item = currentItem();
-    if (!item) return;
-    // In a pop-up, the album lives in the post itself; the arrows at the screen edges flip posts
-    const scope = (item.getAttribute && item.getAttribute("role") === "dialog" && item.querySelector("article")) || item;
-    const labels = dir > 0 ? ["Next"] : ["Go back", "Previous"];
+  // The carousel arrows inside a post (not the post-to-post arrows at the screen edges)
+  function albumArrows(scope, labels) {
     const sel = labels.map((l) => `[aria-label="${l}"]`).join(",");
-    const arrows = [...scope.querySelectorAll(sel)]
+    return [...scope.querySelectorAll(sel)]
       .map((el) => el.closest('button, [role="button"]') || el)
       .filter((el, i, all) => all.indexOf(el) === i)
       .filter((el) => {
         const r = el.getBoundingClientRect();
         if (r.width === 0) return false;
-        // skip post-to-post arrows at the screen edges
         return r.left > innerWidth * 0.1 && r.right < innerWidth * 0.9;
       });
-    if (!arrows.length) return toast(dir > 0 ? "Last picture" : "First picture");
-    arrows[0].click();
+  }
+
+  function slide(dir) {
+    const item = currentItem();
+    if (!item) return;
+    const dlg = openDialog();
+    // In a pop-up, the album lives in the post itself; the arrows at the screen edges flip posts
+    const scope = (item === dlg && item.querySelector("article")) || item;
+    const NEXT = ["Next"], BACK = ["Go back", "Previous"];
+    const arrows = albumArrows(scope, dir > 0 ? NEXT : BACK);
+    if (arrows.length) return arrows[0].click();
+    const isAlbum = albumArrows(scope, dir > 0 ? BACK : NEXT).length > 0;
+    if (isAlbum) return toast(dir > 0 ? "Last picture" : "First picture");
+    // A post with just one photo/video: nothing to slide. In a pop-up, A/D flip to the
+    // previous/next post instead (like W/S); anywhere else they do nothing.
+    if (dlg) (dir > 0 ? clickEdgeArrow("Next", true) : clickEdgeArrow("Go back", false));
   }
 
   // ---- Space ---------------------------------------------------------------

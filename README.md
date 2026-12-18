@@ -29,7 +29,7 @@ A small speaker button on the photo turns it on/off, and it stops when you scrol
 | Key | Action |
 |---|---|
 | `W` / `S` | Previous / next post or reel |
-| `A` / `D` | Previous / next picture in a multi-picture post |
+| `A` / `D` | Previous / next picture in a multi-picture post (in an opened post with just one picture: previous / next post) |
 | `Space` | Pause / play |
 | `Space` `Space` (quickly) | Like / unlike |
 
