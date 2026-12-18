@@ -110,16 +110,48 @@
       const target = sorted[sorted.indexOf(cur) + dir];
       if (target) return target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
-    // Feed: jump to the next/previous post
-    const articles = [...document.querySelectorAll("article")];
+    // Feed: jump to the next/previous post and stop with its photo/video exactly in the middle
+    // of the screen, so only that post plays (and its song) - not the one above or below it
+    const articles = [...document.querySelectorAll("article")].filter(
+      (a) => a.getBoundingClientRect().height > 100 // skip empty placeholders
+    );
     if (articles.length) {
       const cur = nearestMiddle(articles.filter(visible));
       const i = articles.indexOf(cur);
       const target = articles[i + dir];
-      if (cur && target) return target.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (cur && target) return centerPost(target);
     }
     // Anything else (profile, explore...): scroll most of a screen
     window.scrollBy({ top: dir * window.innerHeight * 0.8, behavior: "smooth" });
+  }
+
+  // The post's main photo/video (the biggest one; avatars and thumbnails are smaller)
+  function postMedia(article) {
+    let best = null, bestH = 0;
+    for (const m of article.querySelectorAll("img, video")) {
+      const r = m.getBoundingClientRect();
+      if (r.width < 200 || r.height < 150) continue;
+      if (r.height > bestH) { bestH = r.height; best = m; }
+    }
+    return best;
+  }
+
+  // The element that actually scrolls the feed (normally the page itself)
+  function scrollerOf(el) {
+    for (let n = el.parentElement; n && n !== document.body; n = n.parentElement) {
+      const oy = getComputedStyle(n).overflowY;
+      if ((oy === "auto" || oy === "scroll") && n.scrollHeight > n.clientHeight + 10) return n;
+    }
+    return window;
+  }
+
+  // Scroll straight down/up (never sideways, so a multi-picture post keeps its picture) until the
+  // centre of the post's photo/video sits on the centre of the screen
+  function centerPost(article) {
+    const media = postMedia(article);
+    const r = (media || article).getBoundingClientRect();
+    const delta = r.top + r.height / 2 - innerHeight / 2;
+    scrollerOf(article).scrollBy({ top: delta, behavior: "smooth" });
   }
 
   // ---- A / D: previous / next picture in a multi-picture post ---------------
